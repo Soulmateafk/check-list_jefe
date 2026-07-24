@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Jefe de Transporte 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#eef1f7;color:#1a2535;font-size:14px}
+.page{max-width:1250px;margin:0 auto;padding:20px 14px}
+.hdr{background:linear-gradient(135deg,#0f2744 0%,#1a4a7a 100%);color:#fff;border-radius:12px;padding:18px 26px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 20px rgba(15,39,68,.35)}
+.hdr-title{font-size:20px;font-weight:700}
+.hdr-sub{font-size:12px;opacity:.7;margin-top:3px}
+.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hdr-right select{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.hdr-right select option{background:#1a4a7a;color:#fff}
+.hdr-right input{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 10px;font-size:12px;width:130px}
+.hdr-right input::placeholder{color:rgba(255,255,255,.5)}
+.save-status{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);transition:.3s}
+.save-status.saved{background:rgba(46,158,107,.3);color:#7effc5}
+.save-status.unsaved{background:rgba(224,160,32,.3);color:#ffd97a}
+.btn{border:none;border-radius:7px;padding:7px 15px;font-size:12px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn-save{background:#2e9e6b;color:#fff}.btn-save:hover{background:#257d55;transform:translateY(-1px)}
+.btn-export{background:#e8a020;color:#fff}.btn-export:hover{background:#c8880a;transform:translateY(-1px)}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:2px solid #d0d8eb;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:8px 8px 0 0;cursor:pointer;font-size:13px;font-weight:700;color:#7a8aa0;background:#e2e8f5;border:1.5px solid #d0d8eb;border-bottom:none;margin-bottom:-2px;transition:.15s}
+.tab:hover{background:#d0daf0;color:#334}
+.tab.active{background:#fff;color:#0f2744;border-color:#b8c8de;border-bottom:2px solid #fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:9px;padding:13px 15px;border-left:4px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stat.total{border-color:#0f2744}.stat.done{border-color:#2e9e6b}.stat.none{border-color:#d64040}.stat.pend{border-color:#e0a020}
+.stat-n{font-size:28px;font-weight:800;line-height:1}
+.stat.total .stat-n{color:#0f2744}.stat.done .stat-n{color:#2e9e6b}.stat.none .stat-n{color:#d64040}.stat.pend .stat-n{color:#e0a020}
+.stat-l{font-size:11px;color:#8090a8;margin-top:3px;font-weight:500}
+.prog-wrap{background:#fff;border-radius:9px;padding:13px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.prog-hdr{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#556;margin-bottom:7px}
+.prog-bar{height:10px;background:#e4eaf4;border-radius:6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#0f7a4c,#2e9e6b,#42d98a);transition:width .5s}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.f-btn{border:1.5px solid #c8d4e4;background:#fff;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;cursor:pointer;color:#667;transition:.15s}
+.f-btn.active,.f-btn:hover{background:#0f2744;color:#fff;border-color:#0f2744}
+.section{background:#fff;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:#f0f5fc;border-bottom:1px solid #dde6f0;cursor:pointer;user-select:none}
+.sec-head:hover{background:#e4edf8}
+.sec-title{font-size:13px;font-weight:700;color:#0f2744}
+.sec-right{display:flex;align-items:center;gap:8px}
+.sec-badge{font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px}
+.sec-badge.g{background:#d0eddf;color:#0f5a30}.sec-badge.y{background:#fceabc;color:#7a4e00}.sec-badge.r{background:#f5d8d8;color:#7a1010}
+.sec-toggle{font-size:15px;color:#99aabb}
+table{width:100%;border-collapse:collapse}
+th{background:#f8fafd;font-size:11px;font-weight:700;color:#667;text-align:left;padding:8px 12px;border-bottom:1px solid #e4eaf4;white-space:nowrap}
+th.center{text-align:center}
+td{padding:7px 12px;border-bottom:1px solid #f0f4fa;vertical-align:middle;font-size:12px;color:#2a3a50}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafcff}
+.col-n{width:36px;color:#aab;font-size:11px;text-align:center}
+.col-hora{width:130px}.col-est{width:135px}.col-pct{width:68px;text-align:center}.col-obs{width:175px}.col-act{width:70px;text-align:center}
+.sel-est{border:1.5px solid #d0daea;border-radius:6px;padding:3px 7px;font-size:11px;background:#fff;cursor:pointer;width:122px;font-weight:600}
+.sel-est.completo{background:#d0eddf;color:#0f5a30;border-color:#6fcaa0}
+.sel-est.sin-iniciar{background:#f5d8d8;color:#8b1a1a;border-color:#e8a0a0}
+.pct-pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px;display:inline-block}
+.pct-pill.high{background:#d0eddf;color:#0f5a30}.pct-pill.low{background:#f5d8d8;color:#8b1a1a}
+.hora-badge{display:inline-flex;align-items:center;gap:3px;background:#edf2fa;border-radius:4px;padding:2px 7px;font-size:10px;color:#4a6080;font-weight:600}
+.obs-in{border:1.5px solid #d0daea;border-radius:5px;padding:3px 7px;font-size:11px;width:100%;background:#fafcff}
+.obs-in:focus{outline:none;border-color:#2e9e6b}
+.btn-del{background:#fff0f0;border:1px solid #f0b0b0;color:#c03030;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer;font-weight:700}
+.btn-del:hover{background:#ffd0d0}
+.btn-edit{background:#f0f5ff;border:1px solid #b0c8f0;color:#2060c0;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer;font-weight:700;margin-right:3px}
+.btn-edit:hover{background:#ddeaff}
+.add-panel{background:#f8fafd;border:1.5px dashed #c0d0e8;border-radius:9px;padding:14px 16px;margin-top:10px;display:none}
+.add-panel.open{display:block}
+.add-panel h4{font-size:12px;font-weight:700;color:#0f2744;margin-bottom:10px}
+.add-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.add-row input,.add-row select{border:1.5px solid #c8d4e4;border-radius:6px;padding:6px 10px;font-size:12px;background:#fff;color:#2a3a50}
+.inp-func{flex:1;min-width:200px}.inp-hora{width:140px}.inp-freq{width:110px}
+.btn-add-confirm{background:#0f2744;color:#fff;border:none;border-radius:6px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-add-cancel{background:#eef1f7;color:#667;border:1px solid #c8d4e4;border-radius:6px;padding:7px 12px;font-size:12px;cursor:pointer}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:1000;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:24px 28px;width:520px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:15px;font-weight:700;color:#0f2744;margin-bottom:16px}
+.modal label{display:block;font-size:11px;font-weight:700;color:#667;margin-bottom:4px;margin-top:12px}
+.modal input,.modal select,.modal textarea{width:100%;border:1.5px solid #d0daea;border-radius:6px;padding:7px 10px;font-size:12px;font-family:inherit;color:#2a3a50}
+.modal textarea{height:70px;resize:vertical}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.btn-modal-ok{background:#0f2744;color:#fff;border:none;border-radius:7px;padding:8px 22px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-modal-cancel{background:#eef1f7;color:#667;border:1px solid #c8d4e4;border-radius:7px;padding:8px 14px;font-size:13px;cursor:pointer}
+
+/* ══ SEGUIMIENTO ══ */
+.month-nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.m-btn{border:1.5px solid #c8d4e4;background:#fff;border-radius:6px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;color:#667;transition:.15s}
+.m-btn:hover{background:#e4edf8}
+.m-btn.active{background:#0f2744;color:#fff;border-color:#0f2744}
+
+/* VENTANA INFO BOX */
+.info-box{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:14px 18px;margin-bottom:14px;display:flex;gap:20px;flex-wrap:wrap}
+.info-item{display:flex;align-items:flex-start;gap:10px}
+.info-icon{font-size:22px;line-height:1;margin-top:2px}
+.info-title{font-size:12px;font-weight:700;color:#0f2744}
+.info-desc{font-size:11px;color:#8090a8;margin-top:2px}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;background:#fff;border-radius:8px;padding:10px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:11px;align-items:center}
+.legend strong{color:#0f2744;font-size:12px}
+.legend span{display:flex;align-items:center;gap:5px;font-weight:600;color:#556}
+.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.leg-d{background:#d0eddf;border:1.5px solid #2e9e6b}
+.leg-p{background:#fceabc;border:1.5px solid #e0a020}
+.leg-nr{background:#f5d8d8;border:1.5px solid #c03030}
+.leg-s{border-top:3px solid #2060c0;background:#f0f4fa}
+.leg-m{border-top:3px solid #e0a020;background:#f0f4fa}
+.leg-lock{background:#e8edf4;border:1.5px solid #b0bcc8;opacity:.6}
+
+.cal-wrap{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;margin-bottom:14px}
+.cal-month-title{background:#0f2744;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.cal-month-stats{display:flex;gap:14px;font-size:11px;opacity:.85}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid #e4eaf4;border-top:1px solid #e4eaf4}
+.dow-hdr{background:#f0f5fc;font-size:11px;font-weight:700;color:#667;text-align:center;padding:8px 4px;border-right:1px solid #e4eaf4;border-bottom:1px solid #e4eaf4}
+.day-cell{border-right:1px solid #e4eaf4;border-bottom:1px solid #e4eaf4;padding:6px 7px;min-height:90px;cursor:pointer;transition:background .12s;position:relative}
+.day-cell:hover{background:#f0f6ff}
+.day-cell.empty{background:#fafbfd;cursor:default}
+.day-cell.weekend{background:#f9fbfe}
+.day-cell.today-cell{outline:2px solid #0f2744;outline-offset:-2px}
+.day-cell.has-weekly{border-top:3px solid #2060c0}
+.day-cell.has-monthly{border-top:3px solid #e0a020}
+.day-cell.locked{opacity:.55;cursor:not-allowed}
+.day-cell.locked:hover{background:inherit}
+.day-num{font-size:12px;font-weight:700;color:#2a3a50;margin-bottom:3px;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.today-badge{background:#0f2744;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.type-chip{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.chip-s{background:#ddeaff;color:#2060c0}
+.chip-m{background:#fce9c0;color:#9a6000}
+.chip-lock{background:#e0e8f0;color:#7a8898;font-size:9px;padding:1px 4px;border-radius:3px}
+.day-mini-bar{height:4px;border-radius:3px;background:#e4eaf4;overflow:hidden;margin-bottom:2px}
+.day-mini-fill{height:100%;border-radius:3px}
+.day-pct-lbl{font-size:10px;color:#8090a8;font-weight:600;margin-bottom:2px}
+.dot-row{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.ddot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ddot.done{background:#2e9e6b}.ddot.no{background:#d64040}.ddot.ns{background:#c8d4e4}
+
+/* DAY DETAIL */
+.day-detail{background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);padding:18px 20px;margin-bottom:16px;border-left:5px solid #0f2744}
+.day-detail-hdr{font-size:14px;font-weight:700;color:#0f2744;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.day-detail-sub{font-size:11px;color:#8090a8;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.detail-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
+.dc-s{background:#ddeaff;color:#2060c0}
+.dc-m{background:#fce9c0;color:#9a6000}
+.dc-lock{background:#f0f4fa;color:#8090a8}
+.close-btn{font-size:20px;cursor:pointer;color:#aabbc8}.close-btn:hover{color:#333}
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{background:#f8fafd;font-size:11px;font-weight:700;color:#667;text-align:left;padding:7px 10px;border-bottom:1px solid #e4eaf4}
+.dtable td{padding:7px 10px;border-bottom:1px solid #f2f5fa;font-size:12px}
+.dtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td{background:#fafcff}
+.dtable .section-row td{background:#f0f5fc;font-weight:700;font-size:11px;color:#0f2744;padding:6px 10px}
+.dtable .locked-row td{opacity:.5}
+.lock-msg{display:inline-flex;align-items:center;gap:4px;background:#f0f4fa;border-radius:5px;padding:3px 10px;font-size:11px;color:#8090a8;font-weight:600}
+
+/* ══ DASHBOARD ══ */
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.dash-card{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:16px 18px}
+.dash-card h3{font-size:12px;font-weight:700;color:#0f2744;margin-bottom:12px}
+.dash-big{font-size:40px;font-weight:800;line-height:1;margin-bottom:4px}
+.dash-sub{font-size:12px;color:#8090a8}
+.dash-bar{height:8px;background:#e4eaf4;border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.dash-bar-fill{height:100%;border-radius:5px;transition:width .6s}
+.dash-bar-lbl{font-size:11px;color:#8090a8;display:flex;justify-content:space-between}
+.dash-type-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f4fa}
+.dash-type-row:last-child{border-bottom:none}
+.dash-type-name{font-size:12px;font-weight:600;color:#334}
+.dash-type-pct{font-size:13px;font-weight:800}
+.year-full{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:16px 18px;margin-bottom:14px}
+.year-full h3{font-size:13px;font-weight:700;color:#0f2744;margin-bottom:12px}
+.year-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.year-bar-item{text-align:center}
+.yb-out{height:70px;background:#e8eef8;border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}
+.yb-in{width:100%;border-radius:5px;transition:height .5s}
+.yb-lbl{font-size:10px;color:#8090a8;margin-top:4px;font-weight:600}
+.yb-pct{font-size:11px;font-weight:700}
+.seg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.toast{position:fixed;bottom:24px;right:24px;background:#0f2744;color:#fff;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(80px);opacity:0;transition:.3s;z-index:2000}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.green{background:#0f7a4c}.toast.amber{background:#a07000}
+@media(max-width:800px){.stats,.seg-stats,.dash-grid{grid-template-columns:repeat(2,1fr)}.year-bars{grid-template-columns:repeat(3,1fr)}.col-obs,th.col-obs,.col-act,th.col-act{display:none}.day-cell{min-height:55px;padding:4px}.day-mini-bar,.day-pct-lbl{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <div class="hdr-title">🚛 Checklist Jefe de Transporte 2026</div>
+    <div class="hdr-sub" id="hdr-sub">Control de funciones · Seguimiento diario, semanal y mensual</div>
+  </div>
+  <div class="hdr-right">
+    <select id="sel-mes" onchange="updateHdr()">
+      <option>Enero</option><option>Febrero</option><option>Marzo</option><option>Abril</option>
+      <option>Mayo</option><option>Junio</option><option>Julio</option><option>Agosto</option>
+      <option>Septiembre</option><option>Octubre</option><option>Noviembre</option><option>Diciembre</option>
+    </select>
+    <input type="text" id="inp-ref" placeholder="Semana / referencia">
+    <span id="sp-user" style="font-size:11px;color:rgba(255,255,255,.7)"></span><span id="sp-status" style="font-size:11px;color:rgba(255,255,255,.6);margin-right:4px">🔌 Modo local</span><span class="save-status unsaved" id="save-status">● Sin guardar</span>
+    <button class="btn" id="btn-sp-connect" style="background:#2060c0;color:#fff" onclick="connectSharePoint()">🔗 Conectar SharePoint</button>
+    <button class="btn btn-save" onclick="saveAll()">💾 Guardar</button>
+    <button class="btn btn-export" onclick="exportExcel()">📊 Exportar Excel</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" id="tab-btn-checklist"   onclick="switchTab('checklist')">📋 Checklist de Funciones</div>
+  <div class="tab"        id="tab-btn-seguimiento" onclick="switchTab('seguimiento')">📆 Seguimiento Diario 2026</div>
+  <div class="tab"        id="tab-btn-dashboard"   onclick="switchTab('dashboard')">📊 Dashboard General</div>
+</div>
+
+<!-- ══ TAB 1: CHECKLIST ══ -->
+<div id="tab-checklist">
+  <div class="stats">
+    <div class="stat total"><div class="stat-n" id="st-total">37</div><div class="stat-l">Total funciones</div></div>
+    <div class="stat done"><div class="stat-n" id="st-done">0</div><div class="stat-l">Completadas</div></div>
+    <div class="stat none"><div class="stat-n" id="st-none">37</div><div class="stat-l">No realizadas</div></div>
+    <div class="stat pend"><div class="stat-n" id="st-pct">0%</div><div class="stat-l">Cumplimiento</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-hdr"><span>Avance general</span><span id="prog-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="filters">
+    <button class="f-btn active" onclick="filterSec(this,'all')">Todas (37)</button>
+    <button class="f-btn" onclick="filterSec(this,'diario')">⏰ Diarias (24)</button>
+    <button class="f-btn" onclick="filterSec(this,'semanal')">📅 Semanales (5)</button>
+    <button class="f-btn" onclick="filterSec(this,'mensual')">🗓 Mensuales (8)</button>
+    <button class="f-btn" style="margin-left:auto;background:#e8f4ed;color:#0f5a30;border-color:#a0d4b8" onclick="toggleAddPanel()">＋ Agregar función</button>
+  </div>
+  <div class="add-panel" id="add-panel">
+    <h4>➕ Nueva función</h4>
+    <div class="add-row">
+      <input class="inp-func" type="text" id="new-func" placeholder="Descripción...">
+      <input class="inp-hora" type="text" id="new-hora" placeholder="Hora / momento">
+      <select class="inp-freq" id="new-freq"><option value="diario">Diaria</option><option value="semanal">Semanal</option><option value="mensual">Mensual</option></select>
+      <button class="btn-add-confirm" onclick="addFunction()">Agregar</button>
+      <button class="btn-add-cancel" onclick="toggleAddPanel()">Cancelar</button>
+    </div>
+  </div>
+  <div class="section" data-freq="diario" id="sec-diario">
+    <div class="sec-head" onclick="toggleSec('diario')"><div class="sec-title">⏰ Funciones Diarias</div>
+    <div class="sec-right"><span class="sec-badge y" id="badge-diario">0/24</span><span class="sec-toggle" id="toggle-diario">▼</span></div></div>
+    <div id="body-diario"><table><thead><tr><th class="col-n">#</th><th>Función</th><th class="col-hora">Hora</th><th class="col-est center">Estado</th><th class="col-pct center">Avance</th><th class="col-obs">Observación</th><th class="col-act center">Acciones</th></tr></thead><tbody id="tb-diario"></tbody></table></div>
+  </div>
+  <div class="section" data-freq="semanal" id="sec-semanal">
+    <div class="sec-head" onclick="toggleSec('semanal')">
+      <div class="sec-title">📅 Funciones Semanales <span style="font-size:10px;font-weight:400;opacity:.7">(disponibles lunes–domingo de cada semana)</span></div>
+      <div class="sec-right"><span class="sec-badge y" id="badge-semanal">0/5</span><span class="sec-toggle" id="toggle-semanal">▼</span></div>
+    </div>
+    <div id="body-semanal"><table><thead><tr><th class="col-n">#</th><th>Función</th><th class="col-hora">Momento</th><th class="col-est center">Estado</th><th class="col-pct center">Avance</th><th class="col-obs">Observación</th><th class="col-act center">Acciones</th></tr></thead><tbody id="tb-semanal"></tbody></table></div>
+  </div>
+  <div class="section" data-freq="mensual" id="sec-mensual">
+    <div class="sec-head" onclick="toggleSec('mensual')">
+      <div class="sec-title">🗓 Funciones Mensuales <span style="font-size:10px;font-weight:400;opacity:.7">(disponibles hasta 10 días hábiles del mes siguiente)</span></div>
+      <div class="sec-right"><span class="sec-badge y" id="badge-mensual">0/8</span><span class="sec-toggle" id="toggle-mensual">▼</span></div>
+    </div>
+    <div id="body-mensual"><table><thead><tr><th class="col-n">#</th><th>Función</th><th class="col-hora">Momento</th><th class="col-est center">Estado</th><th class="col-pct center">Avance</th><th class="col-obs">Observación</th><th class="col-act center">Acciones</th></tr></thead><tbody id="tb-mensual"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ══ TAB 2: SEGUIMIENTO ══ -->
+<div id="tab-seguimiento" style="display:none">
+  <div class="seg-stats">
+    <div class="stat total"><div class="stat-n" id="seg-dias">365</div><div class="stat-l">Días del año</div></div>
+    <div class="stat done"><div class="stat-n" id="seg-comp">0</div><div class="stat-l">Días completados</div></div>
+    <div class="stat none"><div class="stat-n" id="seg-parc">0</div><div class="stat-l">Días parciales</div></div>
+    <div class="stat pend"><div class="stat-n" id="seg-pct">0%</div><div class="stat-l">Cumplimiento anual</div></div>
+  </div>
+
+  <!-- ventana info -->
+  <div class="info-box">
+    <div class="info-item">
+      <div class="info-icon">⏰</div>
+      <div><div class="info-title">Funciones Diarias</div><div class="info-desc">Disponibles todos los días del año</div></div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📅</div>
+      <div><div class="info-title">Funciones Semanales</div><div class="info-desc">Disponibles lunes–domingo de esa semana.<br>Si no se marcan en la semana → No realizado 🔒</div></div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🗓</div>
+      <div><div class="info-title">Funciones Mensuales</div><div class="info-desc">Disponibles hasta 10 días hábiles del mes siguiente.<br>Después de ese plazo → No realizado 🔒</div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>Leyenda:</strong>
+    <span><span class="leg-dot leg-d"></span>Día 100% completo</span>
+    <span><span class="leg-dot leg-p"></span>Día parcial</span>
+    <span><span class="leg-dot leg-nr"></span>No realizado</span>
+    <span><span class="leg-dot leg-s"></span>Semana activa (semanales)</span>
+    <span><span class="leg-dot leg-m"></span>Ventana mensual activa</span>
+    <span><span class="leg-dot leg-lock"></span>Bloqueado / vencido</span>
+  </div>
+
+  <div class="month-nav" id="month-nav"></div>
+  <div class="day-detail" id="day-detail" style="display:none">
+    <div class="day-detail-hdr"><span id="detail-title">Detalle del día</span><span class="close-btn" onclick="closeDetail()">✕</span></div>
+    <div class="day-detail-sub" id="detail-sub"></div>
+    <table class="dtable"><thead><tr><th style="width:34px">#</th><th>Función</th><th style="width:130px;text-align:center">Estado</th><th style="width:180px">Observación</th></tr></thead>
+    <tbody id="detail-body"></tbody></table>
+  </div>
+  <div id="cal-container"></div>
+</div>
+
+<!-- ══ TAB 3: DASHBOARD ══ -->
+<div id="tab-dashboard" style="display:none">
+  <div class="dash-grid">
+    <div class="dash-card">
+      <h3>📈 Cumplimiento por tipo de función</h3>
+      <div id="dash-types"></div>
+    </div>
+    <div class="dash-card">
+      <h3>📋 Checklist de funciones</h3>
+      <div class="dash-big" id="dash-chk-pct" style="color:#2e9e6b">0%</div>
+      <div class="dash-sub" id="dash-chk-sub">0 de 37 completadas</div>
+      <div class="dash-bar"><div class="dash-bar-fill" id="dash-chk-bar" style="width:0%;background:linear-gradient(90deg,#0f7a4c,#2e9e6b)"></div></div>
+    </div>
+    <div class="dash-card">
+      <h3>🗓 Resumen anual de días</h3>
+      <div class="dash-big" id="dash-annual-pct" style="color:#0f2744">0%</div>
+      <div class="dash-sub" id="dash-annual-sub">0 días completados de 365</div>
+      <div class="dash-bar"><div class="dash-bar-fill" id="dash-annual-bar" style="width:0%;background:linear-gradient(90deg,#0f2744,#1a4a7a)"></div></div>
+      <div class="dash-bar-lbl"><span id="dash-bar-comp">Completados: 0</span><span id="dash-bar-parc">Parciales: 0</span></div>
+    </div>
+  </div>
+  <div class="year-full">
+    <h3>📊 Cumplimiento mensual — 2026 (diario + semanal + mensual)</h3>
+    <div class="year-bars" id="year-bars"></div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:18px;font-size:11px;color:#8090a8">Checklist Jefe de Transporte 2026 · <span id="footer-date"></span></div>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>✏️ Editar función</h3>
+    <label>Descripción</label><textarea id="modal-func"></textarea>
+    <label>Hora / Momento</label><input type="text" id="modal-hora">
+    <label>Frecuencia</label>
+    <select id="modal-freq"><option value="diario">Diaria</option><option value="semanal">Semanal</option><option value="mensual">Mensual</option></select>
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-modal-ok" onclick="saveModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="dc-modal-bg">
+  <div class="modal">
+    <h3>🔑 Iniciar sesión con Microsoft</h3>
+    <p style="font-size:12px;color:#556;margin-bottom:6px">1. Abre este enlace en una pestaña nueva:</p>
+    <p style="margin-bottom:12px"><a id="dc-link" href="#" target="_blank" rel="noopener" style="color:#2060c0;font-weight:700;font-size:13px"></a></p>
+    <p style="font-size:12px;color:#556;margin-bottom:6px">2. Escribe este código y luego inicia sesión con tu cuenta:</p>
+    <p style="font-size:26px;font-weight:800;letter-spacing:2px;color:#0f2744;text-align:center;background:#f0f5fc;border-radius:8px;padding:10px 0;margin-bottom:6px" id="dc-code"></p>
+    <p style="font-size:11px;color:#8090a8;text-align:center">Esta ventana se cierra sola cuando termines de iniciar sesión ahí.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+/* ══ DATA ══ */
+const BASE={
+  diario:[
+    {n:1,func:"Reporte de viajeros — seguimiento",hora:"05:00 a.m."},
+    {n:2,func:"Programación horarios viajeros externos y propios",hora:"08:00 a.m."},
+    {n:3,func:"Seguimiento constante entregas rutas viajeras y directos (reporte llegadas, llamar aliados por retrasos)",hora:"Durante el día"},
+    {n:4,func:"Seguimiento formato facturas de mantenimiento preventivo y correctivo — hoja de vida cada carro",hora:"Durante el día"},
+    {n:5,func:"Asistente transporte: seguimiento informe tiempos de cargue despacho",hora:"08:30 a.m."},
+    {n:6,func:"Asistente transporte: descargar reporte ON TIME TIENDAS (verificar)",hora:"Durante el día"},
+    {n:7,func:"Asistente transporte: diligenciar reporte rutas secundarias y presentar a agricultores aliados",hora:"Durante el día"},
+    {n:8,func:"Jefe mantenimiento: seguimiento reporte diario chequeo preoperacional vehículos (internos y externos)",hora:"7:00–8:00 a.m."},
+    {n:9,func:"Jefe mantenimiento: seguimiento diario mantenimientos preventivos y vigencia de documentos",hora:"Durante el día"},
+    {n:10,func:"Programación diaria rutas directas y secundarias del día siguiente",hora:"11:00 AM–4:00 PM"},
+    {n:11,func:"Asistente transporte: cumplimiento ON TIME transporte interno y externo (verificar)",hora:"9:00 a.m."},
+    {n:12,func:"Reporte de cumplimiento ON TIME EXTERNO retorno canastillas",hora:"Al finalizar"},
+    {n:13,func:"Reporte de transporte externo retorno canastillas — unidades que llegan",hora:"Al finalizar"},
+    {n:14,func:"Seguimiento diario KPI conductores y personal de despacho",hora:"Durante el día"},
+    {n:15,func:"Seguimiento constante tanqueos y combustible de los carros",hora:"Durante el día"},
+    {n:16,func:"Revisar con jefe de compras y jefe mantenimiento novedades y pendientes de vehículos",hora:"Durante el día"},
+    {n:17,func:"Revisar con Analista CON 3 legalización de facturas y soportes de canastillas",hora:"Durante el día"},
+    {n:18,func:"Reporte diario canastillas entregadas y recogidas a agricultores",hora:"Durante el día"},
+    {n:19,func:"Revisar stock canastillas en bodega y finca Ferrucas — recoger y suministrar",hora:"Durante el día"},
+    {n:20,func:"Jefe mantenimiento: planeación mantenimientos, tecno-mecánica y SOAT",hora:"Durante el día"},
+    {n:21,func:"Garantizar entrega total producción diaria al Líder de despachos (visto bueno Jefe de Planta)",hora:"Durante el día"},
+    {n:22,func:"Publicar vehículo primera recolección, cantidad de cajas y horario de llegada a finca",hora:"Durante el día"},
+    {n:23,func:"Seguimiento y publicación de placas, canastillas para finca y planta en el mismo día",hora:"Durante el día"},
+    {n:24,func:"Cierre de operación vehículos MAKAND",hora:"Al finalizar"}
+  ],
+  semanal:[
+    {n:25,func:"Reporte semanal a HAMINTON de novedades y tiempos de entrega D1 Cundinamarca (Correo)",hora:"Esta semana"},
+    {n:26,func:"Presentar informe semanal de viajeros propios y externos (puntualidad, retorno canastillas, estibas y viajes)",hora:"Esta semana"},
+    {n:27,func:"Jefe mantenimiento: informe semanal programación mantenimientos preventivos (PROGRAMADO / EJECUTADO)",hora:"Esta semana"},
+    {n:28,func:"Informe ON TIME TIENDAS",hora:"Esta semana"},
+    {n:29,func:"Informe rutas secundarias y agricultores aliados",hora:"Esta semana"}
+  ],
+  mensual:[
+    {n:30,func:"Capacitación del personal en temas del proceso de la operación",hora:"Cierre de mes"},
+    {n:31,func:"Reunión mensual personal de Transporte y Despachos",hora:"Cierre de mes"},
+    {n:32,func:"Reporte vehículos incidente (accidente)",hora:"Cierre de mes"},
+    {n:33,func:"Informes mensuales — cierre de mes (Combustible, ON TIME urbano y viajeros)",hora:"Cierre de mes"},
+    {n:34,func:"Cronograma programación viajeros propios y externos",hora:"Cierre de mes"},
+    {n:35,func:"Prioridades a la Bodega de acuerdo a las horas de cargue",hora:"Cierre de mes"},
+    {n:36,func:"Prioridades a la finca Ferrucas de acuerdo a las horas de cargue",hora:"Cierre de mes"},
+    {n:37,func:"Enviar correo mensual a Éxito Siberia y Barranquilla de conductores",hora:"Cierre de mes"}
+  ]
+};
+
+const MONTHS=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const DOW_S=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const DOW_L=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const STORAGE='chk_transporte_2026_v4';
+
+/* ══ SHAREPOINT CONFIG ══ */
+const SP_CONFIG = {
+  clientId:  'c17a6320-d3d6-4d1d-9248-865a8f56b1c6',
+  tenantId:  '7733fea1-c1dd-45cb-9d6b-acd9ef95cbe0',
+  siteUrl:   'https://makandsas.sharepoint.com/sites/PlantadeProduccion',
+  listName:  'ChecklistTransporte2026'
+};
+// Permisos que se piden al iniciar sesión. offline_access permite renovar sin repetir el login.
+const DC_SCOPES = 'openid profile offline_access https://makandsas.sharepoint.com/Sites.ReadWrite.All';
+const DC_AUTH_CACHE = 'sp_device_auth_'+SP_CONFIG.tenantId;
+
+let spToken = null;
+let spTokenExpiry = null;
+let spRefreshToken = null;
+let currentUserKey = null; // identifica la cuenta activa para separar sus datos de los de otras cuentas
+
+function sanitizeKey(s){
+  return (s||'anon').toLowerCase().replace(/[^a-z0-9@._-]/g,'_');
+}
+
+function decodeJwt(token){
+  try{
+    const payload = token.split('.')[1];
+    const json = decodeURIComponent(atob(payload.replace(/-/g,'+').replace(/_/g,'/'))
+      .split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    return JSON.parse(json);
+  } catch(e){ return null; }
+}
+
+function saveAuthCache(){
+  try{ localStorage.setItem(DC_AUTH_CACHE, JSON.stringify({ refreshToken: spRefreshToken, userKey: currentUserKey })); }
+  catch(e){}
+}
+function loadAuthCache(){
+  try{ const raw=localStorage.getItem(DC_AUTH_CACHE); return raw?JSON.parse(raw):null; }
+  catch(e){ return null; }
+}
+
+/* ── Device Code Auth (sin redirect URI — funciona desde cualquier dominio) ── */
+async function startDeviceCodeFlow(){
+  const r = await fetch(`https://login.microsoftonline.com/${SP_CONFIG.tenantId}/oauth2/v2.0/devicecode`,{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({ client_id:SP_CONFIG.clientId, scope:DC_SCOPES })
+  });
+  if(!r.ok) throw new Error('No se pudo iniciar el inicio de sesión con Microsoft');
+  return await r.json(); // {device_code, user_code, verification_uri, expires_in, interval}
+}
+
+async function pollDeviceToken(deviceCode, interval, expiresIn){
+  const start = Date.now();
+  let wait = (interval||5)*1000;
+  while(Date.now()-start < (expiresIn||900)*1000){
+    await new Promise(res=>setTimeout(res,wait));
+    const r = await fetch(`https://login.microsoftonline.com/${SP_CONFIG.tenantId}/oauth2/v2.0/token`,{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({
+        grant_type:'urn:ietf:params:oauth:grant-type:device_code',
+        client_id:SP_CONFIG.clientId,
+        device_code:deviceCode
+      })
+    });
+    const data = await r.json();
+    if(r.ok) return data; // {access_token, refresh_token, id_token, expires_in}
+    if(data.error==='authorization_pending') continue;
+    if(data.error==='slow_down'){ wait+=5000; continue; }
+    throw new Error(data.error_description || data.error || 'No se pudo completar el inicio de sesión');
+  }
+  throw new Error('El código expiró antes de iniciar sesión, inténtalo de nuevo');
+}
+
+async function refreshWithRefreshToken(rt){
+  try{
+    const r = await fetch(`https://login.microsoftonline.com/${SP_CONFIG.tenantId}/oauth2/v2.0/token`,{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({ grant_type:'refresh_token', client_id:SP_CONFIG.clientId, refresh_token:rt, scope:DC_SCOPES })
+    });
+    if(!r.ok) return null;
+    return await r.json();
+  } catch(e){ return null; }
+}
+
+function showDeviceCodeModal(code, url){
+  document.getElementById('dc-code').textContent = code;
+  const link = document.getElementById('dc-link');
+  link.href = url; link.textContent = url;
+  document.getElementById('dc-modal-bg').classList.add('open');
+}
+function hideDeviceCodeModal(){
+  document.getElementById('dc-modal-bg').classList.remove('open');
+}
+
+function applyTokenResponse(data){
+  spToken = data.access_token;
+  spTokenExpiry = new Date(Date.now() + ((data.expires_in||3600)-120)*1000);
+  if(data.refresh_token) spRefreshToken = data.refresh_token;
+  const claims = data.id_token ? decodeJwt(data.id_token) : null;
+  const username = (claims && (claims.preferred_username || claims.upn || claims.email)) || 'usuario';
+  currentUserKey = sanitizeKey(username);
+  document.getElementById('sp-user').textContent = '👤 '+username;
+  document.getElementById('sp-status').textContent='✅ Conectado a SharePoint';
+  document.getElementById('sp-status').style.color='#7effc5';
+  saveAuthCache();
+}
+
+async function getSpToken(interactive=false){
+  if(spToken && spTokenExpiry && new Date()<spTokenExpiry) return spToken;
+
+  // 1. Intentar renovar en silencio con el refresh_token guardado (sin pedir código de nuevo)
+  const cached = loadAuthCache();
+  if(cached && cached.refreshToken){
+    const data = await refreshWithRefreshToken(cached.refreshToken);
+    if(data && data.access_token){ applyTokenResponse(data); return spToken; }
+  }
+
+  // Sin sesión válida: en modo silencioso (auto-guardado, carga inicial) no interrumpimos
+  // al usuario — el checklist sigue funcionando guardado localmente hasta que se conecte.
+  if(!interactive) return null;
+
+  // 2. Login manual con código de dispositivo — solo ocurre cuando el usuario
+  // hace clic en "Conectar SharePoint" (ver connectSharePoint())
+  try{
+    const dc = await startDeviceCodeFlow();
+    showDeviceCodeModal(dc.user_code, dc.verification_uri);
+    const data = await pollDeviceToken(dc.device_code, dc.interval, dc.expires_in);
+    hideDeviceCodeModal();
+    applyTokenResponse(data);
+    return spToken;
+  } catch(e){
+    hideDeviceCodeModal();
+    console.error('Auth error',e);
+    showToast('⚠️ El inicio de sesión con Microsoft aún no está habilitado — sigues guardando en local','amber');
+    return null;
+  }
+}
+
+/* Botón "Conectar SharePoint": único punto donde se dispara el login interactivo.
+   Mientras esto no se pueda usar, todo el checklist sigue funcionando en modo local. */
+async function connectSharePoint(){
+  const btn = document.getElementById('btn-sp-connect');
+  btn.disabled = true; btn.textContent = '🔄 Conectando...';
+  const token = await getSpToken(true);
+  btn.disabled = false;
+  if(token){
+    btn.textContent = '🔗 Conectar SharePoint';
+    showToast('✅ Conectado a SharePoint — sincronizando datos locales...','green');
+    await saveAll(); // sube lo que ya tengas guardado localmente
+  } else {
+    btn.textContent = '🔗 Conectar SharePoint';
+  }
+}
+
+/* ── SP CRUD ── */
+async function spGetItem(key){
+  try{
+    const token = await getSpToken();
+    if(!token) return null;
+    const url = SP_CONFIG.siteUrl+`/_api/web/lists/getbytitle('${SP_CONFIG.listName}')/items?$filter=Title eq '${encodeURIComponent(key)}'&$top=1`;
+    const r = await fetch(url,{headers:{'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata'}});
+    if(!r.ok) return null;
+    const d = await r.json();
+    if(d.value&&d.value.length>0){
+      try{ return JSON.parse(d.value[0].ChecklistData||'null'); }catch(e){ return null; }
+    }
+    return null;
+  } catch(e){ console.error('spGetItem',e); return null; }
+}
+
+async function spSetItem(key, value){
+  try{
+    const token = await getSpToken();
+    if(!token) return false;
+    const listUrl = SP_CONFIG.siteUrl+`/_api/web/lists/getbytitle('${SP_CONFIG.listName}')`;
+    // Check if exists
+    const checkUrl = listUrl+`/items?$filter=Title eq '${encodeURIComponent(key)}'&$top=1&$select=Id`;
+    const checkR = await fetch(checkUrl,{headers:{'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata'}});
+    const checkD = await checkR.json();
+    const body = JSON.stringify({Title:key, ChecklistData:JSON.stringify(value)});
+    const headers = {'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata','Content-Type':'application/json'};
+    if(checkD.value&&checkD.value.length>0){
+      const itemId = checkD.value[0].Id;
+      await fetch(listUrl+`/items(${itemId})`,{method:'PATCH',headers:{...headers,'IF-MATCH':'*','X-HTTP-Method':'MERGE'},body});
+    } else {
+      await fetch(listUrl+'/items',{method:'POST',headers,body});
+    }
+    return true;
+  } catch(e){ console.error('spSetItem',e); return false; }
+}
+
+async function spLoadAll(){
+  try{
+    const token = await getSpToken();
+    if(!token) return null;
+    const url = SP_CONFIG.siteUrl+`/_api/web/lists/getbytitle('${SP_CONFIG.listName}')/items?$select=Title,ChecklistData&$top=5000`;
+    const r = await fetch(url,{headers:{'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata'}});
+    if(!r.ok) return null;
+    const d = await r.json();
+    const result = {};
+    (d.value||[]).forEach(item=>{ try{ result[item.Title]=JSON.parse(item.ChecklistData||'null'); }catch(e){} });
+    return result;
+  } catch(e){ console.error('spLoadAll',e); return null; }
+}
+
+/* ── BLOQUEO ── */
+function isDayLocked(mi,d){
+  const now=new Date();
+  const dayEnd=new Date(2026,mi,d,23,59,59,999);
+  return now>dayEnd;
+}
+
+let DATA=JSON.parse(JSON.stringify(BASE));
+let chkState={};
+let dayState={};
+let activeMonth=new Date().getMonth();
+let editingKey=null;
+let unsaved=false;
+
+/* ══ VENTANA LOGIC ══ */
+
+// Semana ISO: lunes–domingo. Retorna {start: Date, end: Date} de la semana que contiene (mi,d)
+function getWeekRange(mi,d){
+  const dt=new Date(2026,mi,d);
+  const dow=dt.getDay(); // 0=dom
+  const diffToMon=(dow===0)?-6:1-dow;
+  const mon=new Date(dt); mon.setDate(dt.getDate()+diffToMon);
+  const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+  return {start:mon,end:sun};
+}
+
+// ¿El día (mi,d) tiene funciones semanales disponibles?
+// → Siempre sí si la semana aún no terminó o estamos en ella
+// La semana en que cae ese día debe no haber "vencido" (domingo ya pasado)
+function isWeeklyAvailable(mi,d){
+  const {end}=getWeekRange(mi,d);
+  const today=new Date(2026,new Date().getFullYear()===2026?new Date().getMonth():0,
+                       new Date().getFullYear()===2026?new Date().getDate():1);
+  // disponible si el domingo de esa semana >= hoy (semana actual o futura)
+  // o si simplemente es la misma semana que hoy
+  const todayReal=new Date(); // real today for lock check
+  end.setHours(23,59,59);
+  return todayReal<=end || todayReal.getFullYear()<2026;
+}
+
+// ¿El día (mi,d) está dentro de la ventana de las mensuales del mes mi-1?
+// Mensuales del mes M → disponibles desde el día 1 del mes M+1 hasta 10 días hábiles del mes M+1
+// Para mostrarlas en el calendario: pintamos los días del mes siguiente dentro de esa ventana
+function getMonthlyWindowEnd(forMonth){ // forMonth = el mes cuyas mensuales queremos registrar
+  const nextMi=(forMonth+1)%12;
+  const nextYear=forMonth===11?2027:2026;
+  let count=0, d=1;
+  while(count<10){
+    const dt=new Date(nextYear,nextMi,d);
+    const dow=dt.getDay();
+    if(dow!==0&&dow!==6) count++; // día hábil
+    if(count<10) d++;
+  }
+  return {mi:nextMi,day:d,year:nextYear};
+}
+
+// ¿En el día (mi,d) se pueden marcar las mensuales del mes previo (mi-1)?
+function isMonthlyAvailableForPrevMonth(mi,d){
+  if(mi===0) return false; // enero no tiene mes anterior en 2026
+  const prevMonth=mi-1;
+  const win=getMonthlyWindowEnd(prevMonth);
+  return win.mi===mi && d<=win.day;
+}
+
+// ¿En el día (mi,d) se pueden marcar las mensuales del mes actual (mi)?
+// Solo si estamos en el mes siguiente (mi+1) y dentro de la ventana
+// En el mismo mes no: las mensuales son de cierre, se marcan en el mes siguiente
+function isMonthlyAvailableForCurrentMonth(mi,d){
+  // Las mensuales del mes mi están disponibles en los días 1..windowEnd del mes mi+1
+  // Aquí chequeamos si el día (mi,d) está dentro de esa ventana
+  if(mi===11) return false; // diciembre: ventana caería en 2027
+  const win=getMonthlyWindowEnd(mi);
+  // win.mi debería ser mi+1
+  return false; // no aplica aquí — ver isMonthlyAvailableForPrevMonth
+}
+
+// Para un día (mi,d): ¿qué mensuales están disponibles?
+// → Las del mes anterior (mi-1) si estamos dentro de su ventana
+function getAvailableMonthlyFor(mi,d){
+  if(mi===0) return null;
+  if(isMonthlyAvailableForPrevMonth(mi,d)) return mi-1;
+  return null;
+}
+
+// ¿El día (mi,d) es el último del mes? → muestra las mensuales del mes actual (pero bloqueadas hasta el mes siguiente)
+const isLastDay=(mi,d)=>d===MDAYS[mi];
+
+// Semana número (1-53) del año para (mi,d)
+function getWeekNum(mi,d){
+  const dt=new Date(2026,mi,d);
+  const jan1=new Date(2026,0,1);
+  const diff=dt-jan1;
+  const dayOfYear=Math.floor(diff/86400000);
+  // lunes=inicio de semana
+  const jan1Dow=jan1.getDay(); // 4=jueves
+  const startOffset=(jan1Dow===0)?1:(8-jan1Dow); // días hasta el primer lunes
+  if(dayOfYear<startOffset) return 1;
+  return Math.floor((dayOfYear-startOffset)/7)+2;
+}
+
+// ¿La semana de (mi,d) está bloqueada (ya venció)?
+function isWeekLocked(mi,d){
+  const {end}=getWeekRange(mi,d);
+  const now=new Date();
+  end.setHours(23,59,59);
+  return now>end && now.getFullYear()>=2026;
+}
+
+// ¿La ventana mensual del mes (targetMi) está bloqueada en el día (mi,d)?
+function isMonthlyWindowLocked(targetMi){
+  const win=getMonthlyWindowEnd(targetMi);
+  const now=new Date();
+  const winEnd=new Date(win.year,win.mi,win.day,23,59,59);
+  return now>winEnd;
+}
+
+/* ══ STATE ══ */
+function getDayState(mi,d){
+  const k=`${mi}-${d}`;
+  if(!dayState[k]) dayState[k]={
+    daily:DATA.diario.map(()=>({s:'n',o:''})),
+    weekly:{}, // key=weekNum, val=[{s,o}]
+    monthly:{} // key=monthIdx, val=[{s,o}]
+  };
+  // ensure daily length
+  while(dayState[k].daily.length<DATA.diario.length) dayState[k].daily.push({s:'n',o:''});
+  return dayState[k];
+}
+
+function getWeeklyState(weekNum){
+  // weekly state is stored per week number, shared across all days of the week
+  const k='week_'+weekNum;
+  if(!dayState[k]) dayState[k]=DATA.semanal.map(()=>({s:'n',o:''}));
+  while(dayState[k].length<DATA.semanal.length) dayState[k].push({s:'n',o:''});
+  return dayState[k];
+}
+
+function getMonthlyState(monthIdx){
+  const k='month_'+monthIdx;
+  if(!dayState[k]) dayState[k]=DATA.mensual.map(()=>({s:'n',o:''}));
+  while(dayState[k].length<DATA.mensual.length) dayState[k].push({s:'n',o:''});
+  return dayState[k];
+}
+
+function getDayPct(mi,d){
+  const ds=getDayState(mi,d);
+  let done=0,total=DATA.diario.length;
+  ds.daily.slice(0,DATA.diario.length).forEach(t=>{if(t.s==='y')done++;});
+
+  // weekly contribution: only if this day is in a week where semanales are shown
+  // we show semanales on every day of the week — pct contribution uses the week's state
+  const wn=getWeekNum(mi,d);
+  const ws=getWeeklyState(wn);
+  total+=DATA.semanal.length;
+  ws.slice(0,DATA.semanal.length).forEach(t=>{if(t.s==='y')done++;});
+
+  // monthly: only if this day is in the monthly window of prev month
+  const availMi=getAvailableMonthlyFor(mi,d);
+  if(availMi!==null){
+    const ms=getMonthlyState(availMi);
+    total+=DATA.mensual.length;
+    ms.slice(0,DATA.mensual.length).forEach(t=>{if(t.s==='y')done++;});
+  }
+  return total?Math.round(done/total*100):0;
+}
+
+/* ══ STORAGE — local por defecto; SharePoint solo si ya hay sesión conectada ══ */
+/* Cada cuenta guarda y lee sus propias filas (DATA_<usuario>, chkState_<usuario>, etc.)
+   para que la información de una cuenta no sobrescriba la de otra. */
+async function loadFromStorage(){
+  // getSpToken(false) es silencioso: si no hay sesión activa (o no se ha conectado
+  // todavía a SharePoint), no pide login ni interrumpe — simplemente sigue en local.
+  const token = await getSpToken(false);
+  if(token){
+    try{
+      const uk = currentUserKey || 'anon';
+      const spData = await spLoadAll();
+      if(spData){
+        if(spData['DATA_'+uk])     DATA     = spData['DATA_'+uk];
+        if(spData['chkState_'+uk]) chkState = spData['chkState_'+uk];
+        if(spData['dayState_'+uk]) dayState = spData['dayState_'+uk];
+        if(spData['meta_'+uk]){
+          const m=spData['meta_'+uk];
+          if(m.mes) document.getElementById('sel-mes').value=m.mes;
+          if(m.ref) document.getElementById('inp-ref').value=m.ref;
+        }
+        localStorage.setItem(STORAGE+'_'+uk,JSON.stringify({DATA,chkState,dayState,
+          mes:document.getElementById('sel-mes').value,
+          ref:document.getElementById('inp-ref').value}));
+        showToast('✅ Datos cargados desde SharePoint ('+uk+')','green');
+        return true;
+      }
+    } catch(e){ console.error('SP load error',e); }
+  }
+  // Sin conexión a SharePoint (o falló): cargar de localStorage, comportamiento normal.
+  try{
+    const uk = currentUserKey || 'anon';
+    let raw = localStorage.getItem(STORAGE+'_'+uk);
+    if(!raw) raw = localStorage.getItem(STORAGE); // compatibilidad con datos guardados antes de este cambio
+    if(!raw) return false;
+    const s=JSON.parse(raw);
+    if(s.DATA)     DATA     = s.DATA;
+    if(s.chkState) chkState = s.chkState;
+    if(s.dayState) dayState = s.dayState;
+    if(s.mes) document.getElementById('sel-mes').value=s.mes;
+    if(s.ref) document.getElementById('inp-ref').value=s.ref;
+    return true;
+  } catch(e){ return false; }
+}
+
+async function saveAll(){
+  setSaveStatus(true); // mostrar "guardando..."
+  const payload = {
+    DATA, chkState, dayState,
+    meta:{ mes:document.getElementById('sel-mes').value,
+           ref:document.getElementById('inp-ref').value,
+           savedAt:new Date().toISOString() }
+  };
+  const uk = currentUserKey || 'anon';
+  // Guardar en localStorage siempre — esto es lo que hace que el checklist
+  // funcione ya mismo, sin depender de que SharePoint esté disponible.
+  localStorage.setItem(STORAGE+'_'+uk,JSON.stringify({
+    DATA,chkState,dayState,
+    mes:payload.meta.mes,
+    ref:payload.meta.ref
+  }));
+
+  // getSpToken(false) es silencioso: solo sincroniza con SharePoint si ya hay
+  // una sesión conectada (botón "Conectar SharePoint"). Si no, el guardado
+  // local de arriba ya fue suficiente y no se muestra ningún error.
+  const token = await getSpToken(false);
+  if(!token){
+    unsaved=false; setSaveStatus(false);
+    showToast('💾 Guardado localmente','green');
+    return;
+  }
+  try{
+    const ok1 = await spSetItem('DATA_'+uk,     payload.DATA);
+    const ok2 = await spSetItem('chkState_'+uk, payload.chkState);
+    const ok3 = await spSetItem('dayState_'+uk, payload.dayState);
+    const ok4 = await spSetItem('meta_'+uk,     payload.meta);
+    if(ok1&&ok2&&ok3&&ok4){
+      unsaved=false; setSaveStatus(false);
+      showToast('💾 Guardado en SharePoint correctamente ('+uk+')','green');
+    } else {
+      showToast('⚠️ Error parcial al guardar en SharePoint — sí quedó guardado en local','amber');
+      setSaveStatus(true);
+    }
+  } catch(e){
+    console.error('SP save error',e);
+    showToast('⚠️ Error al guardar en SharePoint — datos a salvo en caché local','amber');
+    setSaveStatus(true);
+  }
+}
+
+function markUnsaved(){if(!unsaved){unsaved=true;setSaveStatus(true);}}
+function setSaveStatus(d){
+  const el=document.getElementById('save-status');
+  el.textContent=d?'● Sin guardar':'✓ Guardado';
+  el.className='save-status '+(d?'unsaved':'saved');
+}
+function showToast(msg,type=''){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>{t.className='toast';},3000);}
+
+/* ══ TAB ══ */
+function switchTab(t){
+  ['checklist','seguimiento','dashboard'].forEach(x=>{
+    document.getElementById('tab-'+x).style.display=x===t?'block':'none';
+    document.getElementById('tab-btn-'+x).className='tab'+(x===t?' active':'');
+  });
+  if(t==='seguimiento') renderSeguimiento();
+  if(t==='dashboard') renderDashboard();
+}
+
+/* ══ CHECKLIST ══ */
+function buildRow(item,group,idx){
+  const key=group+'_'+item.n;
+  if(!chkState[key]) chkState[key]={status:'sin-iniciar',obs:''};
+  const s=chkState[key];
+  const pct=s.status==='completo'?100:0;
+  return `<tr>
+    <td class="col-n">${item.n}</td><td>${item.func}</td>
+    <td class="col-hora"><span class="hora-badge">⏱ ${item.hora}</span></td>
+    <td class="col-est">
+      <select class="sel-est ${s.status}" onchange="onStatus('${key}',this)">
+        <option value="sin-iniciar"${s.status==='sin-iniciar'?' selected':''}>No realizado</option>
+        <option value="completo"${s.status==='completo'?' selected':''}>Completado</option>
+      </select>
+    </td>
+    <td class="col-pct"><span class="pct-pill ${pct===100?'high':'low'}" id="pct-${key}">${pct}%</span></td>
+    <td class="col-obs"><input class="obs-in" type="text" placeholder="Observación..." value="${s.obs||''}" oninput="chkState['${key}'].obs=this.value;markUnsaved()"></td>
+    <td class="col-act">
+      <button class="btn-edit" onclick="openEdit('${group}',${idx})">✏️</button>
+      <button class="btn-del" onclick="deleteFunc('${group}',${idx})">✕</button>
+    </td>
+  </tr>`;
+}
+function renderChecklist(){['diario','semanal','mensual'].forEach(g=>{document.getElementById('tb-'+g).innerHTML=DATA[g].map((item,i)=>buildRow(item,g,i)).join('');});updateChkStats();}
+function onStatus(key,sel){const v=sel.value;chkState[key].status=v;sel.className='sel-est '+v;const pp=document.getElementById('pct-'+key);const pct=v==='completo'?100:0;if(pp){pp.textContent=pct+'%';pp.className='pct-pill '+(pct===100?'high':'low');}updateChkStats();markUnsaved();}
+function updateChkStats(){
+  const total=DATA.diario.length+DATA.semanal.length+DATA.mensual.length;
+  let done=0;
+  ['diario','semanal','mensual'].forEach(g=>DATA[g].forEach(item=>{if(chkState[g+'_'+item.n]&&chkState[g+'_'+item.n].status==='completo')done++;}));
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-done').textContent=done;
+  document.getElementById('st-none').textContent=total-done;
+  document.getElementById('st-pct').textContent=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  ['diario','semanal','mensual'].forEach(g=>{const items=DATA[g];const gd=items.filter(i=>chkState[g+'_'+i.n]&&chkState[g+'_'+i.n].status==='completo').length;const b=document.getElementById('badge-'+g);b.textContent=gd+'/'+items.length;b.className='sec-badge '+(gd===items.length?'g':gd>0?'y':'r');});
+}
+function toggleSec(g){const b=document.getElementById('body-'+g),t=document.getElementById('toggle-'+g),h=b.style.display==='none';b.style.display=h?'block':'none';t.textContent=h?'▼':'▶';}
+function filterSec(btn,freq){document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.section').forEach(s=>{s.style.display=(freq==='all'||s.dataset.freq===freq)?'block':'none';});}
+function toggleAddPanel(){const p=document.getElementById('add-panel');p.classList.toggle('open');if(p.classList.contains('open'))document.getElementById('new-func').focus();}
+function addFunction(){
+  const func=document.getElementById('new-func').value.trim();
+  const hora=document.getElementById('new-hora').value.trim()||'Durante el día';
+  const freq=document.getElementById('new-freq').value;
+  if(!func){showToast('⚠️ Escribe la descripción','amber');return;}
+  const maxN=Math.max(0,...['diario','semanal','mensual'].flatMap(g=>DATA[g].map(i=>i.n)))+1;
+  DATA[freq].push({n:maxN,func,hora});
+  document.getElementById('new-func').value='';document.getElementById('new-hora').value='';
+  toggleAddPanel();renderChecklist();markUnsaved();showToast('✅ Función agregada','green');
+}
+function deleteFunc(group,idx){const item=DATA[group][idx];if(!confirm(`¿Eliminar #${item.n}?\n"${item.func.substring(0,60)}..."`))return;delete chkState[group+'_'+item.n];DATA[group].splice(idx,1);renderChecklist();markUnsaved();showToast('🗑 Función eliminada');}
+function openEdit(group,idx){editingKey={group,idx};const item=DATA[group][idx];document.getElementById('modal-func').value=item.func;document.getElementById('modal-hora').value=item.hora;document.getElementById('modal-freq').value=group;document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');editingKey=null;}
+function saveModal(){
+  if(!editingKey)return;
+  const {group,idx}=editingKey;
+  const nf=document.getElementById('modal-func').value.trim();
+  const nh=document.getElementById('modal-hora').value.trim();
+  const nfr=document.getElementById('modal-freq').value;
+  if(!nf){showToast('⚠️ La descripción no puede estar vacía','amber');return;}
+  const item=DATA[group][idx];const oldKey=group+'_'+item.n;const oldState=chkState[oldKey];
+  if(nfr!==group){DATA[group].splice(idx,1);DATA[nfr].push({n:item.n,func:nf,hora:nh});delete chkState[oldKey];if(oldState)chkState[nfr+'_'+item.n]=oldState;}
+  else{DATA[group][idx].func=nf;DATA[group][idx].hora=nh;}
+  closeModal();renderChecklist();markUnsaved();showToast('✅ Función actualizada','green');
+}
+
+/* ══ SEGUIMIENTO ══ */
+function renderSeguimiento(){renderMonthNav();renderCalendar(activeMonth);updateSegStats();}
+function renderMonthNav(){document.getElementById('month-nav').innerHTML=MONTHS.map((m,i)=>`<button class="m-btn${i===activeMonth?' active':''}" onclick="setMonth(${i})">${m}</button>`).join('');}
+function setMonth(i){activeMonth=i;renderMonthNav();renderCalendar(i);closeDetail();}
+
+function renderCalendar(mi){
+  const days=MDAYS[mi];
+  let startDow=4;
+  for(let m=0;m<mi;m++) startDow=(startDow+MDAYS[m])%7;
+  const todayReal=new Date();
+  const todayMi=todayReal.getFullYear()===2026?todayReal.getMonth():-1;
+  const todayD=todayReal.getDate();
+
+  let mDone=0,mPart=0;
+  for(let d=1;d<=days;d++){const p=getDayPct(mi,d);if(p>=100)mDone++;else if(p>0)mPart++;}
+
+  let html=`<div class="cal-wrap">
+    <div class="cal-month-title">
+      <span>${MONTHS[mi]} 2026</span>
+      <div class="cal-month-stats">
+        <span>✅ ${mDone} completos</span>
+        <span>⚡ ${mPart} parciales</span>
+        <span>${days>0?Math.round(mDone/days*100):0}% cumplimiento</span>
+      </div>
+    </div>
+    <div class="day-grid">`;
+  DOW_S.forEach(d=>html+=`<div class="dow-hdr">${d}</div>`);
+  for(let i=0;i<startDow;i++) html+=`<div class="day-cell empty"></div>`;
+
+  for(let d=1;d<=days;d++){
+    const dow=(startDow+d-1)%7;
+    const isToday=(mi===todayMi&&d===todayD);
+    const isWeekend=(dow===0||dow===6);
+    const wn=getWeekNum(mi,d);
+    const wLocked=isWeekLocked(mi,d);
+    const availMi=getAvailableMonthlyFor(mi,d);
+    const hasMonthlyWin=availMi!==null;
+    const mLocked=hasMonthlyWin&&isMonthlyWindowLocked(availMi);
+    const isLast=isLastDay(mi,d);
+
+    const pct=getDayPct(mi,d);
+    const fillColor=pct>=100?'#2e9e6b':pct>=50?'#e0a020':'#d64040';
+    const ds=getDayState(mi,d);
+
+    // weekly dots (all days show weekly availability indicator)
+    const ws=getWeeklyState(wn);
+    const wDots=DATA.semanal.map((_,i)=>{const t=ws[i]||{s:'n'};return `<span class="ddot ${t.s==='y'?'done':wLocked?'no':'ns'}" style="border:1px solid #2060c0"></span>`;}).join('');
+    // daily dots
+    const dDots=DATA.diario.map((_,i)=>{const t=ds.daily[i]||{s:'n'};return `<span class="ddot ${t.s==='y'?'done':'ns'}"></span>`;}).join('');
+    // monthly dots
+    let mDots='';
+    if(hasMonthlyWin){const ms=getMonthlyState(availMi);mDots=DATA.mensual.map((_,i)=>{const t=ms[i]||{s:'n'};return `<span class="ddot ${t.s==='y'?'done':mLocked?'no':'ns'}" style="border:1px solid #e0a020"></span>`;}).join('');}
+
+    // chips
+    const chips=(wLocked?`<span class="chip-lock">SEM🔒</span>`:`<span class="type-chip chip-s">SEM</span>`)
+               +(hasMonthlyWin?(mLocked?`<span class="chip-lock">MEN🔒</span>`:`<span class="type-chip chip-m">MEN</span>`):'')
+               +(isLast&&!hasMonthlyWin?`<span class="type-chip chip-m">CIE</span>`:'');
+
+    const extraClass=(hasMonthlyWin?'has-monthly':'')+(wLocked&&!hasMonthlyWin?' locked':'');
+    const numHtml=isToday?`<span class="today-badge">${d}</span>`:d;
+
+    html+=`<div class="day-cell${isWeekend?' weekend':''}${isToday?' today-cell':''} ${extraClass}" onclick="openDetail(${mi},${d})">
+      <div class="day-num">${numHtml}${chips}</div>
+      ${pct>0?`<div class="day-mini-bar"><div class="day-mini-fill" style="width:${pct}%;background:${fillColor}"></div></div><div class="day-pct-lbl">${pct}%</div>`:''}
+      <div class="dot-row">${dDots}${wDots}${mDots}</div>
+    </div>`;
+  }
+  const rem=(startDow+days)%7;
+  if(rem>0) for(let i=rem;i<7;i++) html+=`<div class="day-cell empty"></div>`;
+  html+=`</div></div>`;
+  document.getElementById('cal-container').innerHTML=html;
+}
+
+function openDetail(mi,d){
+  const ds=getDayState(mi,d);
+  const dow=new Date(2026,mi,d).getDay();
+  const wn=getWeekNum(mi,d);
+  const ws=getWeeklyState(wn);
+  const wLocked=isWeekLocked(mi,d);
+  const availMi=getAvailableMonthlyFor(mi,d);
+  const hasMonthly=availMi!==null;
+  const mLocked=hasMonthly&&isMonthlyWindowLocked(availMi);
+  const isLast=isLastDay(mi,d);
+
+  document.getElementById('detail-title').textContent=
+    `${DOW_L[dow].charAt(0).toUpperCase()+DOW_L[dow].slice(1)} ${d} de ${MONTHS[mi]} 2026`;
+
+  // sub chips
+  const dLock=isDayLocked(mi,d);
+  let subHtml=`<span class="detail-chip" style="background:#eef3fb;color:#0f2744">⏰ Diarias: ${DATA.diario.length} ${dLock?'🔒':''}</span>`;
+  subHtml+=wLocked
+    ?`<span class="detail-chip dc-lock">📅 Semanales: semana ${wn} vencida 🔒</span>`
+    :`<span class="detail-chip dc-s">📅 Semanales: semana ${wn} — disponibles hasta domingo</span>`;
+  if(hasMonthly) subHtml+=mLocked
+    ?`<span class="detail-chip dc-lock">🗓 Mensuales ${MONTHS[availMi]}: ventana vencida 🔒</span>`
+    :`<span class="detail-chip dc-m">🗓 Mensuales ${MONTHS[availMi]}: ventana activa ✓</span>`;
+  if(isLast&&!hasMonthly) subHtml+=`<span class="detail-chip dc-m">🗓 Cierre del mes — mensuales disponibles desde mañana</span>`;
+  document.getElementById('detail-sub').innerHTML=subHtml;
+
+  let rows='';
+
+  // DAILY
+  const dLocked=isDayLocked(mi,d);
+  rows+=`<tr class="section-row"><td colspan="4">⏰ Funciones Diarias (${DATA.diario.length}) ${dLocked?'🔒 Día vencido — solo lectura':''}</td></tr>`;
+  rows+=DATA.diario.map((t,i)=>{
+    const ts=ds.daily[i]||{s:'n',o:''};
+    if(dLocked){
+      const lbl=ts.s==='y'?`✅ Completado ${fmtTs(ts.ts)}`:'❌ No realizado';
+      return `<tr class="locked-row"><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+        <td style="font-size:12px">${t.func}<br><span style="font-size:10px;color:#8090a8">⏱ ${t.hora}</span></td>
+        <td style="text-align:center"><span class="lock-msg">${lbl}</span></td>
+        <td style="font-size:11px;color:#8090a8">${ts.o||'—'}</td></tr>`;
+    }
+    const cls=ts.s==='y'?'completo':'sin-iniciar';
+    const tsLabel=ts.ts?`<span style="font-size:9px;color:#2e9e6b;margin-left:4px">${fmtTs(ts.ts)}</span>`:'';
+    return `<tr><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+      <td style="font-size:12px">${t.func}<br><span style="font-size:10px;color:#8090a8">⏱ ${t.hora}</span></td>
+      <td style="text-align:center">
+        <select class="sel-est ${cls}" style="width:115px;font-size:11px;padding:3px 6px" onchange="onDayTask(${mi},${d},'daily',${i},this)">
+          <option value="n"${ts.s==='n'?' selected':''}>No realizado</option>
+          <option value="y"${ts.s==='y'?' selected':''}>Completado</option>
+        </select>${tsLabel}
+      </td>
+      <td><input class="obs-in" type="text" placeholder="Observación..." value="${ts.o||''}" oninput="onDayObs(${mi},${d},'daily',${i},this.value)" style="font-size:11px"></td>
+    </tr>`;
+  }).join('');
+
+  // WEEKLY
+  rows+=`<tr class="section-row"><td colspan="4">📅 Funciones Semanales — semana ${wn} ${wLocked?'🔒 Vencida (no editable)':'✓ Disponible toda la semana'}</td></tr>`;
+  rows+=DATA.semanal.map((t,i)=>{
+    const ts=ws[i]||{s:'n',o:''};
+    if(wLocked){
+      return `<tr class="locked-row"><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+        <td style="font-size:12px">${t.func}</td>
+        <td style="text-align:center"><span class="lock-msg">🔒 ${ts.s==='y'?'Completado':'No realizado'}</span></td>
+        <td style="font-size:11px;color:#8090a8">${ts.o||'—'}</td></tr>`;
+    }
+    const cls=ts.s==='y'?'completo':'sin-iniciar';
+    const wtsLabel=ts.ts?`<span style="font-size:9px;color:#2e9e6b;margin-left:4px">${fmtTs(ts.ts)}</span>`:'';
+    return `<tr><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+      <td style="font-size:12px">${t.func}<br><span style="font-size:10px;color:#2060c0">📅 Semanal</span></td>
+      <td style="text-align:center"><select class="sel-est ${cls}" style="width:115px;font-size:11px;padding:3px 6px" onchange="onWeeklyTask(${wn},${i},this)">
+        <option value="n"${ts.s==='n'?' selected':''}>No realizado</option>
+        <option value="y"${ts.s==='y'?' selected':''}>Completado</option>
+      </select>${wtsLabel}</td>
+      <td><input class="obs-in" type="text" placeholder="Observación..." value="${ts.o||''}" oninput="onWeeklyObs(${wn},${i},this.value)" style="font-size:11px"></td>
+    </tr>`;
+  }).join('');
+
+  // MONTHLY
+  if(hasMonthly){
+    const ms=getMonthlyState(availMi);
+    const win=getMonthlyWindowEnd(availMi);
+    rows+=`<tr class="section-row"><td colspan="4">🗓 Mensuales de ${MONTHS[availMi]} ${mLocked?'🔒 Ventana vencida':'✓ Disponibles hasta '+win.day+'/'+String(win.mi+1).padStart(2,'0')}</td></tr>`;
+    rows+=DATA.mensual.map((t,i)=>{
+      const ts=ms[i]||{s:'n',o:''};
+      if(mLocked){
+        return `<tr class="locked-row"><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+          <td style="font-size:12px">${t.func}</td>
+          <td style="text-align:center"><span class="lock-msg">🔒 ${ts.s==='y'?'Completado':'No realizado'}</span></td>
+          <td style="font-size:11px;color:#8090a8">${ts.o||'—'}</td></tr>`;
+      }
+      const cls=ts.s==='y'?'completo':'sin-iniciar';
+      return `<tr><td style="color:#aab;font-size:11px;text-align:center">${t.n}</td>
+        <td style="font-size:12px">${t.func}<br><span style="font-size:10px;color:#e0a020">🗓 Mensual — ${MONTHS[availMi]}</span></td>
+        <td style="text-align:center"><select class="sel-est ${cls}" style="width:115px;font-size:11px;padding:3px 6px" onchange="onMonthlyTask(${availMi},${i},this)">
+          <option value="n"${ts.s==='n'?' selected':''}>No realizado</option>
+          <option value="y"${ts.s==='y'?' selected':''}>Completado</option>
+        </select></td>
+        <td><input class="obs-in" type="text" placeholder="Observación..." value="${ts.o||''}" oninput="onMonthlyObs(${availMi},${i},this.value)" style="font-size:11px"></td>
+      </tr>`;
+    }).join('');
+  }
+
+  if(isLast&&!hasMonthly){
+    rows+=`<tr class="section-row"><td colspan="4">🗓 Cierre de mes — Las mensuales de ${MONTHS[mi]} estarán disponibles a partir de mañana</td></tr>`;
+  }
+
+  document.getElementById('detail-body').innerHTML=rows;
+  document.getElementById('day-detail').style.display='block';
+  document.getElementById('day-detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function onDayTask(mi,d,type,i,sel){
+  const v=sel.value;
+  const t=getDayState(mi,d)[type][i];
+  t.s=v;
+  t.ts=v==='y'?fmtNow():null;
+  sel.className='sel-est '+(v==='y'?'completo':'sin-iniciar');
+  renderCalendar(mi);updateSegStats();markUnsaved();
+}
+function onDayObs(mi,d,type,i,val){getDayState(mi,d)[type][i].o=val;markUnsaved();}
+function onWeeklyTask(wn,i,sel){
+  const v=sel.value;
+  const t=getWeeklyState(wn)[i];
+  t.s=v; t.ts=v==='y'?fmtNow():null;
+  sel.className='sel-est '+(v==='y'?'completo':'sin-iniciar');
+  renderCalendar(activeMonth);updateSegStats();markUnsaved();
+}
+function onWeeklyObs(wn,i,val){getWeeklyState(wn)[i].o=val;markUnsaved();}
+function onMonthlyTask(mi,i,sel){
+  const v=sel.value;
+  const t=getMonthlyState(mi)[i];
+  t.s=v; t.ts=v==='y'?fmtNow():null;
+  sel.className='sel-est '+(v==='y'?'completo':'sin-iniciar');
+  renderCalendar(activeMonth);updateSegStats();markUnsaved();
+}
+function onMonthlyObs(mi,i,val){getMonthlyState(mi)[i].o=val;markUnsaved();}
+function closeDetail(){document.getElementById('day-detail').style.display='none';}
+
+function updateSegStats(){
+  let total=0,done=0,part=0;
+  for(let mi=0;mi<12;mi++) for(let d=1;d<=MDAYS[mi];d++){total++;const p=getDayPct(mi,d);if(p>=100)done++;else if(p>0)part++;}
+  document.getElementById('seg-comp').textContent=done;
+  document.getElementById('seg-parc').textContent=part;
+  document.getElementById('seg-pct').textContent=Math.round(done/total*100)+'%';
+}
+
+/* ══ DASHBOARD ══ */
+function renderDashboard(){
+  const total=DATA.diario.length+DATA.semanal.length+DATA.mensual.length;
+  let chkDone=0;
+  ['diario','semanal','mensual'].forEach(g=>DATA[g].forEach(item=>{if(chkState[g+'_'+item.n]&&chkState[g+'_'+item.n].status==='completo')chkDone++;}));
+  const chkPct=total?Math.round(chkDone/total*100):0;
+  document.getElementById('dash-chk-pct').textContent=chkPct+'%';
+  document.getElementById('dash-chk-sub').textContent=`${chkDone} de ${total} completadas`;
+  document.getElementById('dash-chk-bar').style.width=chkPct+'%';
+
+  let annDone=0,annPart=0;
+  for(let mi=0;mi<12;mi++) for(let d=1;d<=MDAYS[mi];d++){const p=getDayPct(mi,d);if(p>=100)annDone++;else if(p>0)annPart++;}
+  const annPct=Math.round(annDone/365*100);
+  document.getElementById('dash-annual-pct').textContent=annPct+'%';
+  document.getElementById('dash-annual-sub').textContent=`${annDone} días completados de 365`;
+  document.getElementById('dash-annual-bar').style.width=annPct+'%';
+  document.getElementById('dash-bar-comp').textContent='Completados: '+annDone;
+  document.getElementById('dash-bar-parc').textContent='Parciales: '+annPart;
+
+  // by type
+  let dDone=0,sDone=0,mDone=0;
+  let dTot=365,sTot=53,mTot=12;
+  for(let mi=0;mi<12;mi++) for(let d=1;d<=MDAYS[mi];d++){
+    const ds=getDayState(mi,d);
+    if(ds.daily.slice(0,DATA.diario.length).every(t=>t.s==='y')&&DATA.diario.length>0) dDone++;
+  }
+  for(let w=1;w<=53;w++){const ws=getWeeklyState(w);if(ws.slice(0,DATA.semanal.length).every(t=>t.s==='y')&&DATA.semanal.length>0) sDone++;}
+  for(let mi=0;mi<12;mi++){const ms=getMonthlyState(mi);if(ms.slice(0,DATA.mensual.length).every(t=>t.s==='y')&&DATA.mensual.length>0) mDone++;}
+
+  const types=[
+    {name:'⏰ Funciones diarias',done:dDone,total:dTot,color:'#2e9e6b'},
+    {name:'📅 Funciones semanales',done:sDone,total:sTot,color:'#2060c0'},
+    {name:'🗓 Funciones mensuales',done:mDone,total:mTot,color:'#e0a020'},
+  ];
+  document.getElementById('dash-types').innerHTML=types.map(t=>{
+    const p=t.total?Math.round(t.done/t.total*100):0;
+    return `<div class="dash-type-row">
+      <div><div class="dash-type-name">${t.name}</div><div style="font-size:10px;color:#8090a8">${t.done} de ${t.total}</div></div>
+      <div class="dash-type-pct" style="color:${t.color}">${p}%</div>
+    </div>
+    <div class="dash-bar" style="margin-bottom:8px"><div class="dash-bar-fill" style="width:${p}%;background:${t.color}"></div></div>`;
+  }).join('');
+
+  document.getElementById('year-bars').innerHTML=MONTHS.map((m,mi)=>{
+    let sum=0,cnt=0;
+    for(let d=1;d<=MDAYS[mi];d++){const p=getDayPct(mi,d);if(p>0){sum+=p;cnt++;}}
+    const avg=cnt?Math.round(sum/cnt):0;
+    const col=avg>=80?'linear-gradient(180deg,#42d98a,#0f7a4c)':avg>=50?'linear-gradient(180deg,#fdd47a,#c88010)':'linear-gradient(180deg,#f08888,#c03030)';
+    return `<div class="year-bar-item">
+      <div class="yb-out"><div class="yb-in" style="height:${avg}%;background:${col}"></div></div>
+      <div class="yb-lbl">${m.slice(0,3)}</div>
+      <div class="yb-pct" style="color:${avg>=80?'#2e9e6b':avg>=50?'#c88010':'#c03030'}">${avg}%</div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ EXCEL ══ */
+function stateLabel(s,ts){
+  if(s==='y') return 'Completado'+(ts?' ['+ts+']':'');
+  return 'No realizado';
+}
+
+function exportExcel(){
+  if(typeof XLSX==='undefined'){showToast('⚠️ Cargando librería, intenta en 2s','amber');return;}
+  const mes=document.getElementById('sel-mes').value;
+  const wb=XLSX.utils.book_new();
+
+  /* ── HOJA 1: Checklist de Funciones ── */
+  const s1=[
+    ['CHECKLIST JEFE DE TRANSPORTE 2026 — '+mes],
+    ['Generado: '+new Date().toLocaleString('es-CO')],
+    [],
+    ['#','FUNCIÓN','HORA / MOMENTO','ESTADO','OBSERVACIÓN']
+  ];
+  const grpLabels={diario:'⏰ FUNCIONES DIARIAS',semanal:'📅 FUNCIONES SEMANALES (lunes–domingo de cada semana)',mensual:'🗓 FUNCIONES MENSUALES (10 días hábiles del mes siguiente)'};
+  ['diario','semanal','mensual'].forEach(g=>{
+    s1.push([grpLabels[g],'','','','']);
+    DATA[g].forEach(item=>{
+      const st=chkState[g+'_'+item.n]||{status:'sin-iniciar',obs:''};
+      s1.push([item.n, item.func, item.hora, st.status==='completo'?'Completado':'No realizado', st.obs||'']);
+    });
+    s1.push([]);
+  });
+  const totalF=DATA.diario.length+DATA.semanal.length+DATA.mensual.length;
+  let doneF=0; ['diario','semanal','mensual'].forEach(g=>DATA[g].forEach(i=>{if(chkState[g+'_'+i.n]&&chkState[g+'_'+i.n].status==='completo')doneF++;}));
+  s1.push(['RESUMEN','','',`${doneF} / ${totalF} completadas`,Math.round(doneF/totalF*100)+'%']);
+  const ws1=XLSX.utils.aoa_to_sheet(s1);
+  ws1['!cols']=[{wch:5},{wch:62},{wch:20},{wch:22},{wch:38}];
+  XLSX.utils.book_append_sheet(wb,ws1,'Checklist Funciones');
+
+  /* ── HOJA 2: Seguimiento Diario (365 filas × 24 tareas) ── */
+  const dHdrs=DATA.diario.map(t=>t.func.length>25?t.func.substring(0,25)+'…':t.func);
+  const s2=[
+    ['SEGUIMIENTO DIARIO — JEFE DE TRANSPORTE 2026'],
+    ['Una fila por día · Estado individual de cada función diaria + fecha/hora de registro'],
+    [],
+    ['MES','DÍA','FECHA','DÍA SEM','SEM#',...dHdrs,'% CUMPL. DÍA','BLOQUEADO','OBSERVACIÓN']
+  ];
+  MONTHS.forEach((m,mi)=>{
+    for(let d=1;d<=MDAYS[mi];d++){
+      const ds=getDayState(mi,d);
+      const wn=getWeekNum(mi,d);
+      const locked=isDayLocked(mi,d);
+      const dt=new Date(2026,mi,d);
+      const dowLabel=DOW_S[dt.getDay()];
+      const fecha=String(d).padStart(2,'0')+'/'+String(mi+1).padStart(2,'0')+'/2026';
+      const taskCells=DATA.diario.map((_,i)=>{
+        const t=ds.daily[i]||{s:'n',ts:null};
+        return stateLabel(t.s,t.ts);
+      });
+      const dDone=ds.daily.filter(t=>t&&t.s==='y').length;
+      const pct=DATA.diario.length?Math.round(dDone/DATA.diario.length*100)+'%':'0%';
+      s2.push([m,d,fecha,dowLabel,'Sem '+wn,...taskCells,pct,locked?'Sí':'No','']);
+    }
+  });
+  const ws2=XLSX.utils.aoa_to_sheet(s2);
+  const w2cols=[{wch:11},{wch:5},{wch:11},{wch:6},{wch:7},...DATA.diario.map(()=>({wch:28})),{wch:12},{wch:10},{wch:28}];
+  ws2['!cols']=w2cols;
+  XLSX.utils.book_append_sheet(wb,ws2,'Seguimiento Diario');
+
+  /* ── HOJA 3: Semanales por Semana (53 filas × 5 tareas) ── */
+  const sHdrs=DATA.semanal.map(t=>t.func.length>30?t.func.substring(0,30)+'…':t.func);
+  const s3=[
+    ['SEGUIMIENTO SEMANAL — JEFE DE TRANSPORTE 2026'],
+    ['Una fila por semana · Estado individual de cada función semanal + fecha/hora de registro'],
+    ['Ventana: lunes a domingo de cada semana · Si no se marca en la semana → No realizado 🔒'],
+    [],
+    ['SEMANA','PERÍODO','ESTADO GENERAL','% CUMPL.',...sHdrs,'BLOQUEADO']
+  ];
+  for(let w=1;w<=53;w++){
+    const ws=getWeeklyState(w);
+    // Find the Monday of week w
+    const jan1=new Date(2026,0,1);
+    const jan1Dow=jan1.getDay(); // 4=thu
+    const daysToFirstMon=(jan1Dow===0)?1:(8-jan1Dow);
+    const monOffset=(w===1)?0:daysToFirstMon+(w-2)*7;
+    const monDate=new Date(2026,0,1+monOffset);
+    const sunDate=new Date(monDate); sunDate.setDate(monDate.getDate()+6);
+    const fmtD=dt=>String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0');
+    const periodo=fmtD(monDate)+' – '+fmtD(sunDate);
+    const done=ws.filter(t=>t.s==='y').length;
+    const pct=DATA.semanal.length?Math.round(done/DATA.semanal.length*100)+'%':'0%';
+    const estado=done===DATA.semanal.length?'Completado':done>0?'Parcial':'No realizado';
+    const locked=new Date()>sunDate;
+    const taskCells=ws.slice(0,DATA.semanal.length).map(t=>stateLabel(t.s,t.ts));
+    s3.push(['Semana '+w, periodo, estado, pct, ...taskCells, locked?'Sí 🔒':'No']);
+  }
+  const ws3=XLSX.utils.aoa_to_sheet(s3);
+  ws3['!cols']=[{wch:9},{wch:14},{wch:14},{wch:10},...DATA.semanal.map(()=>({wch:35})),{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws3,'Semanales por Semana');
+
+  /* ── HOJA 4: Mensuales por Mes (12 filas × 8 tareas) ── */
+  const mHdrs=DATA.mensual.map(t=>t.func.length>30?t.func.substring(0,30)+'…':t.func);
+  const s4=[
+    ['SEGUIMIENTO MENSUAL — JEFE DE TRANSPORTE 2026'],
+    ['Una fila por mes · Estado individual de cada función mensual + fecha/hora de registro'],
+    ['Ventana: primeros 10 días hábiles del mes siguiente · Después → No realizado 🔒'],
+    [],
+    ['MES','VENTANA HASTA','ESTADO GENERAL','% CUMPL.',...mHdrs,'BLOQUEADO']
+  ];
+  MONTHS.forEach((m,mi)=>{
+    const ms=getMonthlyState(mi);
+    const done=ms.filter(t=>t.s==='y').length;
+    const pct=DATA.mensual.length?Math.round(done/DATA.mensual.length*100)+'%':'0%';
+    const estado=done===DATA.mensual.length?'Completado':done>0?'Parcial':'No realizado';
+    const win=getMonthlyWindowEnd(mi);
+    const winDate=new Date(win.year,win.mi,win.day);
+    const winStr=String(win.day).padStart(2,'0')+'/'+String(win.mi+1).padStart(2,'0')+'/'+(win.year);
+    const locked=new Date()>winDate&&new Date().getFullYear()>=2026;
+    const taskCells=ms.slice(0,DATA.mensual.length).map(t=>stateLabel(t.s,t.ts));
+    s4.push([m, winStr, estado, pct, ...taskCells, locked?'Sí 🔒':'No']);
+  });
+  const ws4=XLSX.utils.aoa_to_sheet(s4);
+  ws4['!cols']=[{wch:12},{wch:14},{wch:14},{wch:10},...DATA.mensual.map(()=>({wch:35})),{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws4,'Mensuales por Mes');
+
+  XLSX.writeFile(wb,'Checklist_Transporte_'+mes+'_2026.xlsx');
+  showToast('✅ Excel descargado correctamente','green');
+}
+
+/* ══ MISC ══ */
+function fmtNow(){
+  const n=new Date();
+  return String(n.getDate()).padStart(2,'0')+'/'+String(n.getMonth()+1).padStart(2,'0')+
+    ' '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+function fmtTs(ts){ return ts?'['+ts+']':''; }
+function updateHdr(){document.getElementById('hdr-sub').textContent='Control de funciones · '+document.getElementById('sel-mes').value+' 2026';markUnsaved();}
+document.getElementById('modal-bg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveAll();}});
+setInterval(()=>saveAll(),120000);
+document.getElementById('footer-date').textContent=new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});
+
+/* ══ INIT ══ */
+async function init(){
+  renderChecklist();
+  setSaveStatus(true);
+  const loaded = await loadFromStorage();
+  renderChecklist();
+  if(loaded) setSaveStatus(false);
+  else setSaveStatus(true);
+}
+init();
+</script>
+</body>
+</html>
