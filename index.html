@@ -489,8 +489,10 @@ async function connectSharePoint(){
   btn.disabled = false;
   btn.textContent = '🔗 Conectar SharePoint';
   if(token){
-    showToast('✅ Conectado a SharePoint — sincronizando datos locales...','green');
-    await saveAll(); // sube lo que ya tengas guardado localmente
+    showToast('✅ Conectado — trayendo datos guardados...','green');
+    const loaded = await loadFromStorage(); // trae lo que YA esté en SharePoint (no lo sobrescribe)
+    renderChecklist();
+    setSaveStatus(!loaded);
   }
 }
 
