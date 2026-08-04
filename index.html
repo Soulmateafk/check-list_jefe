@@ -520,14 +520,21 @@ async function spSetItem(key, value){
     // Check if exists
     const checkUrl = listUrl+`/items?$filter=Title eq '${encodeURIComponent(key)}'&$top=1&$select=Id`;
     const checkR = await fetch(checkUrl,{headers:{'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata'}});
+    if(!checkR.ok){ console.error('spSetItem: fallo al buscar item existente', key, checkR.status, await checkR.text()); return false; }
     const checkD = await checkR.json();
     const body = JSON.stringify({Title:key, ChecklistData:JSON.stringify(value)});
     const headers = {'Authorization':'Bearer '+token,'Accept':'application/json;odata=nometadata','Content-Type':'application/json'};
+    let writeR;
     if(checkD.value&&checkD.value.length>0){
       const itemId = checkD.value[0].Id;
-      await fetch(listUrl+`/items(${itemId})`,{method:'PATCH',headers:{...headers,'IF-MATCH':'*','X-HTTP-Method':'MERGE'},body});
+      writeR = await fetch(listUrl+`/items(${itemId})`,{method:'PATCH',headers:{...headers,'IF-MATCH':'*','X-HTTP-Method':'MERGE'},body});
     } else {
-      await fetch(listUrl+'/items',{method:'POST',headers,body});
+      writeR = await fetch(listUrl+'/items',{method:'POST',headers,body});
+    }
+    if(!writeR.ok){
+      const errText = await writeR.text().catch(()=> '');
+      console.error('spSetItem: SharePoint rechazó el guardado de', key, '— status', writeR.status, errText);
+      return false;
     }
     return true;
   } catch(e){ console.error('spSetItem',e); return false; }
@@ -725,23 +732,29 @@ async function loadFromStorage(){
       const uk = currentUserKey || 'anon';
       const spData = await spLoadAll();
       if(spData){
-        if(spData['DATA_'+uk])     DATA     = spData['DATA_'+uk];
-        if(spData['chkState_'+uk]) chkState = spData['chkState_'+uk];
-        if(spData['dayState_'+uk]) dayState = spData['dayState_'+uk];
-        if(spData['meta_'+uk]){
-          const m=spData['meta_'+uk];
-          if(m.mes) document.getElementById('sel-mes').value=m.mes;
-          if(m.ref) document.getElementById('inp-ref').value=m.ref;
+        const foundKeys = ['DATA_'+uk,'chkState_'+uk,'dayState_'+uk,'meta_'+uk].filter(k=>spData[k]!==undefined && spData[k]!==null);
+        if(foundKeys.length>0){
+          if(spData['DATA_'+uk])     DATA     = spData['DATA_'+uk];
+          if(spData['chkState_'+uk]) chkState = spData['chkState_'+uk];
+          if(spData['dayState_'+uk]) dayState = spData['dayState_'+uk];
+          if(spData['meta_'+uk]){
+            const m=spData['meta_'+uk];
+            if(m.mes) document.getElementById('sel-mes').value=m.mes;
+            if(m.ref) document.getElementById('inp-ref').value=m.ref;
+          }
+          localStorage.setItem(STORAGE+'_'+uk,JSON.stringify({DATA,chkState,dayState,
+            mes:document.getElementById('sel-mes').value,
+            ref:document.getElementById('inp-ref').value}));
+          showToast('✅ Datos cargados desde SharePoint ('+uk+')','green');
+          return true;
+        } else {
+          console.log('SharePoint conectado pero sin datos previos para la clave:', uk, '— filas encontradas en la lista:', Object.keys(spData));
+          showToast('ℹ️ Conectado — aún no hay nada guardado en SharePoint con esta cuenta ('+uk+')','amber');
         }
-        localStorage.setItem(STORAGE+'_'+uk,JSON.stringify({DATA,chkState,dayState,
-          mes:document.getElementById('sel-mes').value,
-          ref:document.getElementById('inp-ref').value}));
-        showToast('✅ Datos cargados desde SharePoint ('+uk+')','green');
-        return true;
       }
     } catch(e){ console.error('SP load error',e); }
   }
-  // Sin conexión a SharePoint (o falló): cargar de localStorage, comportamiento normal.
+  // Sin conexión a SharePoint (o sin datos ahí todavía): cargar de localStorage, comportamiento normal.
   try{
     const uk = currentUserKey || 'anon';
     let raw = localStorage.getItem(STORAGE+'_'+uk);
